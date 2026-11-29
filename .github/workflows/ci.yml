@@ -29,13 +29,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install: true
       - name: Install pinned PowerShell analyzer
         run: mise exec -- just setup-powershell
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           languages: csharp
           build-mode: manual
@@ -44,7 +44,7 @@ jobs:
       - name: Verify contracts, rendering, coverage, dependencies, and notices
         run: mise exec -- just ci
       - name: Analyze source
-        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: /language:csharp
           upload: never
@@ -53,7 +53,7 @@ jobs:
         run: ./.config/Test-CodeQlSarif.ps1 -Path build/codeql-sarif
       - name: Upload source analysis
         if: always()
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: build/codeql-sarif
           category: /language:csharp
@@ -89,7 +89,7 @@ jobs:
                 'pkg:nuget/Microsoft.Windows.SDK.BuildTools@10.0.28000.2957,pkg:nuget/Microsoft.WindowsAppSDK.Foundation@2.7.0,pkg:nuget/Microsoft.WindowsAppSDK.InteractiveExperiences@2.7.0,pkg:nuget/Microsoft.WindowsAppSDK.Runtime@2.7.0,pkg:nuget/Microsoft.WindowsAppSDK.WinUI@2.7.0,pkg:nuget/Magick.NET-Q16-AnyCPU@15.1.0' || '' }}
 
       - name: Install the pinned restore toolchain
-        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install_args: dotnet
       - name: Verify Linux dependency restore
